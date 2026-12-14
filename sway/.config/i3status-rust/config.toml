@@ -5,6 +5,9 @@
 [theme]
 theme = "theme"
 
+[theme.overrides]
+end_separator = " | "
+
 [icons]
 icons = "none"
 
@@ -41,7 +44,7 @@ cmd = "pavucontrol"
 [[block]]
 block = "sound"
 device_kind = "source"
-format = " $icon "
+format = "$icon"
 
 [[block]]
 block = "packages"
@@ -50,8 +53,8 @@ aur_command = "paru -Qua"
 interval = 600
 signal = 4
 error_interval = 300
-format = " UPD $pacman+$aur "
-format_singular = " UPD 1 "
+format = "UPD $pacman+$aur"
+format_singular = "UPD 1"
 format_up_to_date = ""
 critical_updates_regex = "^(linux|linux-firmware|systemd|mesa) "
 [[block.click]]
@@ -59,6 +62,33 @@ button = "left"
 cmd = "alacritty -e paru"
 
 [[block]]
+block = "custom"
+command = '''
+if [ -f /run/reboot-required ] || [ ! -d "/usr/lib/modules/$(uname -r)" ]; then
+  echo '{"icon":"update","state":"Warning","text":"reboot"}'
+else
+  echo '{"text":""}'
+fi
+'''
+json = true
+interval = 300
+signal = 4
+hide_when_empty = true
+format = "$text"
+
+[[block]]
+block = "custom"
+command = ''' swaymsg -t get_outputs | jq -r '.[] | select(.name=="DP-2") | if .power then "DP-2 ON" else "DP-2 OFF" end' '''
+format = "$text"
+interval = 5
+[[block.click]]
+button = "left"
+cmd = "swaymsg output DP-2 power toggle"
+update = true
+
+[[block]]
 block = "time"
-interval = 1
 format = "$timestamp.datetime(f:'%Y-%m-%d %H:%M:%S')"
+[[block.click]]
+button = "left"
+cmd = "alacritty --class ikhal -e ikhal"

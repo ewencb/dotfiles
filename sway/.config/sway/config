@@ -40,8 +40,8 @@ output * bg $black solid_color
 # Get your monitor names with: swaymsg -t get_outputs
 # A 4K screen at scale 1.5 is 1440 logical pixels tall,
 # so the bottom monitor starts at y=1440.
-output DP-2 scale 1.5 pos 0 0
 output DP-1 scale 1.5 pos 0 1440
+output DP-2 scale 1.5 pos 0 0
 
 # 1-5 on the bottom monitor
 workspace 1 output DP-1
@@ -78,8 +78,6 @@ exec swayidle -w \
 # Don't lock or blank while something is fullscreen (games, video)
 for_window [all] inhibit_idle fullscreen
 
-### Autostart
-exec mako
 
 # logout etc
 set $power "power: (l)ock  (e)xit  (s)uspend  (r)eboot  (p)oweroff  [esc]"
@@ -101,6 +99,7 @@ bindsym $mod+o exec $files
 bindsym $mod+q kill
 bindsym $mod+Shift+c reload
 bindsym $mod+Ctrl+q exec $lock
+bindsym $mod+Shift+e exit
 floating_modifier $mod normal
 
 ### Focus and move
@@ -147,10 +146,6 @@ bindsym $mod+Shift+space floating toggle
 bindsym $mod+Shift+t focus mode_toggle
 bindsym $mod+a focus parent
 
-### Scratchpad
-bindsym $mod+Shift+minus move scratchpad
-bindsym $mod+minus scratchpad show
-bindsym $mod+p [app_id="Bitwarden"] scratchpad show
 
 ### Resize
 mode "resize" {
@@ -185,23 +180,15 @@ exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1
 bindsym --no-repeat $mod+z exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
 bindsym --release $mod+z exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1
 
-### Window rules
-for_window [window_role="pop-up"] floating enable
-for_window [window_role="dialog"] floating enable
-for_window [app_id="pavucontrol"] floating enable
-for_window [class="steam" title="^(Friends List|Steam Settings)$"] floating enable
 
-# Bitwarden lives in the scratchpad, toggled with $mod+p
-for_window [app_id="Bitwarden"] floating enable, resize set 1200 800, move scratchpad
-
-focus_on_window_activation focus
 
 ### Bar
 bar {
     position top
     status_command i3status-rs
     font $font
-    tray_output none
+    status_edge_padding 12
+    tray_padding 8
     colors {
         background $black
         statusline $grey
@@ -218,17 +205,51 @@ bar {
 
 exec swaymsg "workspace number 1"
 
-### Startup apps
+### Window rules
+for_window [app_id="Bitwarden"] floating enable, resize set 1200 800, move scratchpad
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="dialog"] floating enable
+for_window [class="steam" title="^(Friends List|Steam Settings)$"] floating enable
+no_focus [class="steam"]
+focus_on_window_activation urgent
+
 assign [app_id="firefox"] workspace number 1
 assign [class="steam"] workspace number 5
 assign [app_id="discord"] workspace number 6
-assign [class="discord"] workspace number 6
+assign [app_id="com.rtosta.zapzap"] workspace number 6
+assign [app_id="aerc"]     workspace number 7
+assign [app_id="newsboat"] workspace number 7
 
-exec firefox
-exec steam
-exec discord
-exec bitwarden-desktop
+### Scratchpad
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# pavucontrol scratchpad
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 900 600, move position center, move scratchpad, scratchpad show
+bindsym $mod+Shift+v exec swaymsg '[app_id="org.pulseaudio.pavucontrol"] scratchpad show' || pavucontrol
+
+#bitwarden
+bindsym $mod+p [app_id="Bitwarden"] scratchpad show
+
+### Autostart
+
 exec autotiling
+exec mako
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec ~/.config/sway/wow-mouse.sh
+exec wl-paste --type text --watch sh -c 'xclip -display :1 -selection clipboard 2>/dev/null'
+
+### Startup apps
+
+set $scope systemd-run --user --scope --collect -u
+
+exec $scope steam -- env STEAM_FRAME_FORCE_CLOSE=1 steam
+exec $scope discord -- discord
+exec $scope aerc -- alacritty --class aerc -e aerc
+exec $scope newsboat -- alacritty --class newsboat -e newsboat
+exec $scope zapzap -- zapzap
+exec swaymsg 'workspace number 1; exec systemd-run --user --scope --collect -u firefox -- firefox'
+exec $scope bitwarden -- bitwarden-desktop
 
 # Keep this last: sets up portals, screen sharing and dbus.
 include /etc/sway/config.d/*
