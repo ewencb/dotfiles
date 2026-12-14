@@ -101,6 +101,7 @@ alias la='ls -lAh'
 alias grep='grep --color=auto'
 alias vim='nvim'
 alias notes='cd ~/notes && nvim Home.md'  # notes vault start screen
+alias unzipall="unzip '*.zip'"  # extract every .zip in the current folder into it
 # n: open any note in the vault. `n` to pick, `n pac` to filter
 n() (
   cd ~/notes || exit
