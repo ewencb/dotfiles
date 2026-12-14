@@ -17,8 +17,8 @@ configuration {
     display-window:           "windows";
 
     // Tab completes/cycles rows; these switch between modes.
-    kb-mode-next:     "Control+Tab";
-    kb-mode-previous: "Control+ISO_Left_Tab";
+    kb-mode-next:     "Alt+l";
+    kb-mode-previous: "Alt+h";
 
     filebrowser {
         directory:         "~";

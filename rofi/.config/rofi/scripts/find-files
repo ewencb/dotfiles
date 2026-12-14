@@ -10,5 +10,6 @@ if [ -n "$1" ]; then
     exit 0
 fi
 
-find -L . \( -name '.?*' -o -name node_modules -o -name target -o -name __pycache__ \) -prune \
+find -L . \( -name '.?*' -o -name node_modules -o -name target -o -name __pycache__ \
+    -o -path ./music -o -path ./videos -o -path ./pictures -o -path ./games \) -prune \
     -o -type f -printf '%P\n' 2>/dev/null
