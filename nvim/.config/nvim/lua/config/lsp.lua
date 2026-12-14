@@ -65,6 +65,11 @@ vim.lsp.config("rumdl", {
 	end,
 })
 
+-- Check with clippy on save: the same errors as `cargo check`, plus lints
+vim.lsp.config("rust_analyzer", {
+	settings = { ["rust-analyzer"] = { check = { command = "clippy" } } },
+})
+
 vim.lsp.enable(vim.tbl_keys(M.servers))
 
 -- Neovim already maps K (hover), grn (rename), gra (code action),
@@ -75,6 +80,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		if client:supports_method("textDocument/completion") then
 			-- lets <C-y> expand snippets and apply auto-imports
 			vim.lsp.completion.enable(true, client.id, ev.buf)
+		end
+		if client:supports_method("textDocument/inlayHint") then
+			-- inferred types and parameter names as virtual text
+			vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
 		end
 
 		local function map(lhs, rhs, desc)
