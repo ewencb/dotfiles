@@ -1,7 +1,7 @@
 [user]
 	name = Christopher Ewen
 	email = me@cewen.io
-	signingkey = /home/cewen/.ssh/id_cewen_yubikey.pub
+	signingkey = /home/cewen/.ssh/id_cewen_yubikey-spare.pub
 
 [core]
 	# Global hooks: gitleaks secret scan on commit, then the repo's own hooks
@@ -12,3 +12,11 @@
 	gpgsign = true
 [gpg "ssh"]
 	allowedSignersFile = /home/cewen/.ssh/allowed_signers
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[pull]
+	ff = only
