@@ -6,7 +6,7 @@ return {
 		format_on_save = { timeout_ms = 500, lsp_format = "fallback" },
 		formatters_by_ft = {
 			lua = { "stylua" },
-			python = { "ruff" },
+			python = { "ruff_fix", "ruff_format" },
 			yaml = { "prettierd" },
 			rust = { "rustfmt" }, -- from the Rust toolchain, not Mason
 		},
