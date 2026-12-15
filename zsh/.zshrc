@@ -101,15 +101,22 @@ alias la='ls -lAh'
 alias grep='grep --color=auto'
 alias vim='nvim'
 alias notes='cd ~/notes && nvim Home.md'  # notes vault start screen
+
+NOTES="$HOME/notes"
+
+# Open a note by name, whichever folder it's in
+n() {
+  setopt localoptions extendedglob
+  local dir=~/notes name=${*%.md}
+  [[ -z $name ]] && { nvim $dir; return }
+  local -a found=($dir/**/(#i)${(b)name:t}.md(N.))
+  nvim "${found[1]:-$dir/$name.md}"
+}
+
+ns() ( cd "$NOTES" && rg -i -- "$*" )
+
+
 alias unzipall="unzip '*.zip'"  # extract every .zip in the current folder into it
-# n: open any note in the vault. `n` to pick, `n pac` to filter
-n() (
-  cd ~/notes || exit
-  local note
-  note=$(print -rl -- *.md(:r) daily/*.md(N:r) \
-    | fzf --select-1 --exit-0 --query="$*" --preview 'cat {}.md') || exit
-  nvim "$note.md"
-)
 # Plugins ---------------------------------------------------------------
 # Looks in Arch and Homebrew locations; skips anything not installed.
 _src() {

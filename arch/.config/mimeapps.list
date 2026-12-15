@@ -25,5 +25,10 @@ application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop
 x-scheme-handler/lycheeslicer=lycheeslicer-url-handler.desktop
 x-scheme-handler/curseforge=curseforge.desktop
 x-scheme-handler/cfauth=curseforge.desktop
+x-scheme-handler/cider=cider.desktop
+x-scheme-handler/itms=cider.desktop
+x-scheme-handler/itmss=cider.desktop
+x-scheme-handler/music=cider.desktop
+x-scheme-handler/itunes=cider.desktop
 
 [Added Associations]
