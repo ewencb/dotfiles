@@ -1,0 +1,6 @@
+[Unit]
+Description=Log WoW scope memory
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/wowmem-log

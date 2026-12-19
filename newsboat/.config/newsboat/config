@@ -1,0 +1,16 @@
+auto-reload yes
+reload-time 30
+reload-threads 4
+max-items 100
+show-read-feeds no
+browser "firefox --new-tab %u"
+
+# vim keys
+bind-key j down
+bind-key k up
+bind-key J next-feed articlelist
+bind-key K prev-feed articlelist
+bind-key G end
+bind-key g home
+
+ignore-article "*" "link =~ \"/sport/\""

@@ -1,0 +1,14 @@
+#!/bin/sh
+pid=$(pgrep -n Wow.exe) || exit 0
+S=/sys/fs/cgroup$(cut -d: -f3 /proc/$pid/cgroup)
+log=${XDG_STATE_HOME:-$HOME/.local/state}/wowmem.log
+mkdir -p "$(dirname "$log")"
+
+{
+  printf '%s %s total=%dMB' "$(date '+%F %H:%M')" "$(basename "$S")" \
+    $(( $(cat "$S/memory.current") / 1048576 ))
+  awk '/^(anon|file|shmem) / {printf " %s=%dMB", $1, $2/1048576}' "$S/memory.stat"
+  echo
+  ps -o rss=,comm= --sort=-rss -p "$(paste -sd, "$S/cgroup.procs")" | head -4 |
+    awk '{printf "    %6dMB %s\n", $1/1024, $2}'
+} >> "$log"

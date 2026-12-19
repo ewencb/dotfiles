@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=TradeSkillMaster.AppImage
+Comment=TradeSkillMaster.AppImagestartup script
+Exec=/home/cewen/appimages/TradeSkillMaster.AppImage
+StartupNotify=false
+Terminal=false

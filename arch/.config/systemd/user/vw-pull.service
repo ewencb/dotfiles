@@ -1,0 +1,10 @@
+[Unit]
+Description=Fetch Vaultwarden backups from VPS
+
+[Service]
+Type=oneshot
+# VW_HOST and HC_PING_URL, untracked
+EnvironmentFile=%h/.config/vw-pull.env
+ExecStartPre=/usr/bin/mkdir -p %h/backups/vaultwarden
+ExecStart=/usr/bin/rsync -a -e "ssh -i %h/.ssh/vw_backup -o BatchMode=yes" cewen@${VW_HOST}:./ %h/backups/vaultwarden/
+ExecStartPost=/usr/bin/curl -fsS -m 10 --retry 3 ${HC_PING_URL}

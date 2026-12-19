@@ -1,0 +1,15 @@
+# ---- Combined views ----
+"query:Everything Unread:unread = \"yes\""
+
+https://feeds.bbci.co.uk/news/rss.xml "~BBC"
+https://www.theguardian.com/uk/rss "~Guardian"
+https://www.theregister.com/headlines.atom "~The Register" tech
+https://feeds.arstechnica.com/arstechnica/index "~Ars Technica" tech
+https://hnrss.org/frontpage?points=150 "~Hacker News 150+" tech
+https://lwn.net/headlines/rss "~LWN" tech linux
+https://archlinux.org/feeds/news/ "~Arch News" linux
+https://simonwillison.net/atom/everything/ "~Simon Willison" ai
+https://huggingface.co/blog/feed.xml "~Hugging Face" ai
+https://slyflourish.com/index.xml "~Sly Flourish" ttrpg
+https://thealexandrian.net/feed "~The Alexandrian" ttrpg
+https://www.lemonde.fr/rss/une.xml "~Le Monde" french

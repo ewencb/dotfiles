@@ -57,7 +57,20 @@ OS-specific files go in `arch` or `macos`. Keep them out of folders
 another package uses, or stow links file by file instead of the whole
 folder and new files won't end up in the repo.
 
-Secrets go in `~/.zprofile.local`, which isn't tracked.
+Secrets go in `~/.zprofile.local`, which isn't tracked. A few configs
+read theirs from untracked files next to them, which a new machine needs
+recreating:
+
+- `~/.config/vw-pull.env`: `VW_HOST` and `HC_PING_URL` for `vw-pull.service`
+- `~/.config/vdirsyncer/username` and `icloud.gpg`
+- `~/.config/aerc/accounts.conf` and `icloud.gpg`
+- `~/.config/gh/hosts.yml` (`gh auth login`)
+
+On Arch, enable the user units after stowing:
+
+```sh
+systemctl --user enable --now notes-sync.service tailscale-receiver.service vw-pull.timer wowmem.timer
+```
 
 ## Themes
 

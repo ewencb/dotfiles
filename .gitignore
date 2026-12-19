@@ -2,3 +2,8 @@
 .rumdl_cache/
 # Git's plaintext credential store, if ever used (~/.config/git is linked here)
 git/.config/git/credentials
+# Secrets that sit next to tracked configs
+aerc/.config/aerc/accounts.conf
+gh/.config/gh/hosts.yml
+*.gpg
+vdirsyncer/.config/vdirsyncer/username
