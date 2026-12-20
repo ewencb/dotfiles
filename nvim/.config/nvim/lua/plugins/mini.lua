@@ -4,6 +4,8 @@ return {
 	config = function()
 		require("mini.ai").setup() -- more text objects: a)/i), aq/iq, af/if, ...
 		require("mini.surround").setup() -- sa / sd / sr: add, delete, replace surroundings
+		-- Auto-close brackets/quotes; <CR> between a pair opens an indented block, <BS> deletes both
+		require("mini.pairs").setup({ modes = { insert = true, command = false, terminal = false } })
 		require("mini.files").setup()
 		require("mini.icons").setup({ style = "ascii" }) -- stops files/pick falling back to Nerd Font glyphs
 		require("mini.diff").setup({ view = { style = "sign" } }) -- git changes in the sign column; [h / ]h
