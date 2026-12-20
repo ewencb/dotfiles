@@ -2,6 +2,9 @@
 [general]
 import = ["~/.local/state/theme/alacritty.toml"]
 
+[window]
+decorations = "None"
+
 [[keyboard.bindings]]
 key = "Return"
 mods = "Shift"
