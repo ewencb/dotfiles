@@ -137,3 +137,4 @@ _src /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 
      /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 unfunction _src
+source ~/src/cvs/cv.zsh
